@@ -16,7 +16,9 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y fakeroot git curl unzip xz-utils perl clang
-          bash -c "$(curl -fsSL https://githubusercontent.com)"
+          HOST="https://githubusercontent.com"
+          curl -fsSL "$HOST/theos/theos/master/bin/install-theos" -o install.sh
+          bash install.sh
 
       - name: Build Rootless DEB
         env:

@@ -12,18 +12,11 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
 
-      - name: Install Dependencies
+      - name: Setup Theos Official
         run: |
           sudo apt-get update
-          sudo apt-get install -y clang lld fakeroot git curl unzip xz-utils perl
-
-      - name: Setup Theos & iOS SDK
-        run: |
-          git clone --recursive https://github.com ~/theos
-          curl -LO https://github.com
-          unzip -q master.zip
-          mv sdks-master/*.sdk ~/theos/sdks/
-          rm -rf master.zip sdks-master
+          sudo apt-get install -y fakeroot git curl unzip xz-utils perl clang
+          bash -c "$(curl -fsSL https://githubusercontent.com)"
 
       - name: Build Rootless DEB
         env:

@@ -1,0 +1,9 @@
+Package: com.custom.vcam17
+Name: CustomVCam17
+Version: 1.0.0
+Architecture: iphoneos-arm64
+Description: Virtual Camera with floating video picker for iOS 15-17 Rootless
+Maintainer: Developer
+Author: Developer
+Section: Tweaks
+Depends: mobilesubstrate (>= 0.9.5000)
